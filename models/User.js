@@ -4,6 +4,10 @@ const mongoose = require("mongoose");
 const bcrypt = require('bcrypt')
 
 const userSchema = new mongoose.Schema({
+  role: {
+    type: String,
+    default: "user"
+  },
   username: {
     type: String,
     required: true,

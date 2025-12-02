@@ -1,13 +1,19 @@
 const express = require("express");
-const { getAllUsers, getUserById, registerUser, loginUser } = require("../controllers/userController");
-
+const { getAllUsers, 
+        getUserById, 
+        registerUser, 
+        loginUser 
+      } = require("../controllers/userController");
+const {authMiddleware, adminOnly} =require ( '../middlewares/auth');
 // Router
 const userRouter = express.Router();
 
 /**
  * GET /api/user/
  */
-userRouter.get("/", getAllUsers);
+// userRouter.get("/", getAllUsers);
+
+userRouter.get("/",authMiddleware ,adminOnly,getAllUsers);
 
 /**
  * GET /api/user/:id
@@ -24,7 +30,6 @@ userRouter.post('/register', registerUser)
  * POST /api/user/login
 */
 userRouter.post('/login',loginUser);
-
 
 
 module.exports = userRouter;
